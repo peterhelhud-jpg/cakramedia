@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CakraMedia — Portal Berita Terkini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span id="tanggalHariIni">Senin, 30 November 2026</span>
+      <div class="topbar-links">
+        <a href="#redaksi" data-modal="redaksi">Redaksi</a>
+        <a href="#pedoman" data-modal="pedoman">Pedoman Media Siber</a>
+        <a href="#kode-etik" data-modal="etik">Kode Etik</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#" class="brand" id="btnBeranda">
+        <span class="brand-badge">CM</span>
+        <div class="brand-text">
+          <span class="brand-title">CAKRA<span>MEDIA</span></span>
+          <span class="brand-tagline">AKURAT • CEPAT • TERPERCAYA</span>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <input type="search" id="inputCari" placeholder="Cari berita nasional, olahraga, sepak bola..." autocomplete="off" />
+        <button type="button" id="btnHapusCari" aria-label="Hapus pencarian" hidden>✕</button>
+        <button type="button" id="btnCari">Cari</button>
+      </div>
+    </div>
+
+    <nav class="nav-wrapper" aria-label="Kategori Berita">
+      <div class="container nav-container">
+        <button class="nav-arrow" id="navPrev" aria-label="Geser kiri">‹</button>
+        <div class="nav-track" id="navTrack">
+          <button class="nav-pill active" data-kategori="Semua">BERANDA</button>
+          <button class="nav-pill" data-kategori="Nasional">NASIONAL</button>
+          <button class="nav-pill" data-kategori="Internasional">INTERNASIONAL</button>
+          <button class="nav-pill" data-kategori="Entertainment">ENTERTAINMENT</button>
+          <button class="nav-pill" data-kategori="Olahraga">OLAHRAGA</button>
+          <button class="nav-pill" data-kategori="Sepak Bola">SEPAK BOLA</button>
+        </div>
+        <button class="nav-arrow" id="navNext" aria-label="Geser kanan">›</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="breaking-bar">
+    <div class="container breaking-inner">
+      <span class="breaking-label">BREAKING NEWS</span>
+      <div class="breaking-marquee">
+        <div class="breaking-track" id="breakingTrack"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container main-layout" id="areaUtama">
+    <section class="hero-section" id="heroSection">
+      <article class="hero-main"></article>
+      <div class="hero-side"></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="feed-column">
+        <div class="section-header">
+          <h2 id="judulFeed">BERITA TERKINI</h2>
+          <span class="jumlah-berita" id="jumlahBerita">0 Berita</span>
+        </div>
+        <div class="news-feed" id="daftarBerita"></div>
+      </section>
+
+      <aside class="sidebar-column">
+        <div class="widget-box">
+          <div class="widget-header">
+            <h3>TERPOPULER</h3>
+            <span class="live-dot">LIVE HITS</span>
+          </div>
+          <ol class="popular-list"></ol>
+        </div>
+
+        <div class="widget-box">
+          <div class="widget-header">
+            <h3>FOKUS OLAHRAGA & BOLA</h3>
+          </div>
+          <div class="focus-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Modal Popup Tahan Berita (Hanya Gambar & Judul) -->
+  <div class="modal-backdrop" id="articleModal" hidden>
+    <div class="modal-dialog modal-preview" role="dialog" aria-modal="true">
+      <div class="modal-topbar">
+        <span class="modal-cat" id="modalCategory">PRATINJAU BERITA</span>
+        <button class="modal-close" id="closeArticleModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body preview-body" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal Info (Redaksi / Pedoman / Kode Etik) -->
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-topbar">
+        <span class="modal-cat" id="infoModalTitle">REDAKSI</span>
+        <button class="modal-close" id="closeInfoModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-badge">CM</span>
+          <span class="brand-title">CAKRA<span>MEDIA</span></span>
+        </div>
+        <p class="footer-desc">Portal berita independen yang menyajikan liputan aktual seputar Nasional, Internasional, Entertainment, Olahraga, dan Sepak Bola secara cepat dan berimbang.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/6282358526874" target="_blank" rel="noopener">WhatsApp Redaksi: 082358526874</a>
+          <a href="https://instagram.com/ra_razzq" target="_blank" rel="noopener">Instagram: @ra_razzq</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>KANAL BERITA</h4>
+        <ul class="footer-links">
+          <li><a href="#" data-cat-jump="Nasional">Nasional</a></li>
+          <li><a href="#" data-cat-jump="Internasional">Internasional</a></li>
+          <li><a href="#" data-cat-jump="Entertainment">Entertainment</a></li>
+          <li><a href="#" data-cat-jump="Olahraga">Olahraga</a></li>
+          <li><a href="#" data-cat-jump="Sepak Bola">Sepak Bola</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>TENTANG & KONTAK</h4>
+        <ul class="footer-links">
+          <li><a href="#redaksi" data-modal="redaksi">Susunan Redaksi</a></li>
+          <li><a href="#pedoman" data-modal="pedoman">Pedoman Media Siber</a></li>
+          <li><a href="#kode-etik" data-modal="etik">Kode Etik Jurnalistik</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© 2026 CakraMedia Network • Palangka Raya. Hak Cipta Dilindungi Undang-Undang.</div>
+    </div>
+  </footer>
+
+  <script src="articles.js"></script>
+  <script src="berita/berita-baru.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
